@@ -39,7 +39,11 @@ Earlier Palomar attempts passed mechanical verification but failed rendering;
 none reached registration. The October revision passed the full hosted preflight
 at commit `33a75de51646668b1058c8d505e0b8d0d16bead4` and was submitted as
 `137519rx0911` on 8 October. [Registry verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37810306541)
-is in progress; no registration consent has been given. See the
+passed, but all three Challenge-rendering attempts failed at the `literate`
+stage. As checked on 9 October, the submission is stopped in
+`verification-error`, with no review or registration. The failure matches an
+[open Lean 4.35.0-rc4 renderer report](https://github.com/PalomarRegistry/PalomarSubmission/issues/161).
+No registration consent has been given. See the
 [submission preview](docs/submission-preview.md) for the exact proposed scope
 and remaining release steps.
 

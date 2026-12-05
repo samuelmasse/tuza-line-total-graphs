@@ -1,10 +1,12 @@
 # Palomar submission
 
-**Current status, 8 October 2026:** submission `137519rx0911` is verifying
-commit `33a75de51646668b1058c8d505e0b8d0d16bead4`; no registration consent
-has been given. The October full hosted preflight passed without errors or
-warnings. See the October intake record below and its
-[verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37810306541).
+**Current status, checked 9 October 2026:** submission `137519rx0911` is
+stopped in `verification-error` for commit
+`33a75de51646668b1058c8d505e0b8d0d16bead4`. Both the full hosted preflight
+and [registry verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37810306541)
+passed. All three Challenge-rendering attempts failed at the `literate`
+stage. No review or registration was produced; no registration consent has
+been given. See the October rendering diagnosis below.
 
 ## Historical intake, 8 September
 
@@ -204,3 +206,38 @@ runs its own verification and review; a passing preflight does not replace
 them. Registration consent is false and remains a separate author decision
 after the actual review is delivered. This status note does not alter the
 immutable submitted commit.
+
+## October rendering diagnosis, 9 October 2026
+
+The authenticated status API records verification success at 16:46:08 UTC
+on 8 October and terminal `verification-error` at 18:38:29 UTC that day.
+All three public rendering reports give the same failure:
+
+- [First attempt](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37812906744).
+- [Second attempt](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37816375137).
+- [Final attempt](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37825253922).
+
+The error is `lake build Challenge:literate failed (1)`, classified as
+`palomar.render_failed`, owner `palomar`, stage `literate`, retryable `true`,
+repairable `false`. Each attempt downloaded all 9,004 requested Mathlib
+cache objects (454,332,900 bytes). This is a later failure than September's
+workspace/cache blocker. The reports do not preserve the underlying
+compiler/import diagnostic, so they establish the failing stage rather than
+the exact internal cause.
+
+[Upstream issue 161](https://github.com/PalomarRegistry/PalomarSubmission/issues/161),
+opened at 02:45:13 UTC on 8 October before this intake, reports the same
+failure with the identical Lean 4.35.0-rc4, renderer and Verso revisions.
+Its author reproduced `missing data file for module Mathlib` in Verso's
+import handling and reports that another project registered after reverting
+to rc3. This strongly suggests the same compatibility problem here, but is
+not a reproduction of that underlying error for this repository. The issue
+remained open with no comments when checked.
+
+The required mechanical preflight does not test rendering. The earlier
+compatibility review missed this already-public report. A fresh unchanged
+intake is not a demonstrated remedy. The next useful action is either to
+obtain an upstream renderer fix or test a compatible toolchain/Mathlib pair
+including rendering before any new intake. No source, dependency or toolchain
+was changed during this diagnosis; no new submission or public message was
+sent.

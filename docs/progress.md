@@ -59,7 +59,13 @@ passed on published commit `33a75de51646668b1058c8d505e0b8d0d16bead4` with
 no errors or warnings. After the author approved the exact submission tuple,
 Palomar accepted intake `137519rx0911` at 16:37:52 UTC on 8 October.
 [Registry verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/37810306541)
-is in progress. No registration consent has been given. The
+passed. All three subsequent Challenge-rendering attempts failed at the
+`literate` stage; the submission entered `verification-error` at 18:38:29 UTC
+on 8 October, confirmed by the authenticated status API on 9 October.
+No review or registration was produced. The failure matches the open
+[Lean 4.35.0-rc4 renderer issue](https://github.com/PalomarRegistry/PalomarSubmission/issues/161),
+but its underlying import error has not been reproduced for this repository.
+No registration consent has been given. The
 [submission history](palomar-submission.md) records the current intake.
 
 ## Dependency plan
